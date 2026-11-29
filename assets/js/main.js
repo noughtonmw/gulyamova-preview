@@ -136,6 +136,9 @@
   armAntibot();
 
   // Static demonstration only: no request, persistence or real checkout.
+      document.querySelectorAll('[data-preview-inert]').forEach(link => {
+        link.addEventListener('click', event => event.preventDefault());
+      });
       form?.addEventListener('submit', (e) => {
         e.preventDefault();
         formError.textContent = '';
@@ -150,11 +153,10 @@
           form.append(panel);
         }
         panel.replaceChildren();
-        const heading = document.createElement('h4'); heading.textContent = 'Демонстрация оплаты';
+        const heading = document.createElement('h4'); heading.textContent = 'Оплата';
         const service = document.createElement('p'); service.textContent = selected.title;
         const amount = document.createElement('p'); amount.textContent = new Intl.NumberFormat('ru-RU').format(selected.amount) + ' ₽';
-        const note = document.createElement('p'); note.textContent = 'На основном сайте откроется Robokassa. Здесь данные не отправляются, оплата не проводится.';
-        panel.append(heading, service, amount, note); panel.focus();
+        panel.append(heading, service, amount); panel.focus();
         panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
 
